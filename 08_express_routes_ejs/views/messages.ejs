@@ -1,0 +1,5 @@
+<%- include('partials/header') %>
+<h1>Messages</h1>
+<% if (!messages.length) { %><p>No messages yet.</p><% } %>
+<% messages.forEach(m => { %><p><b><%= m.name %>:</b> <%= m.text %></p><% }) %>
+<%- include('partials/footer') %>
