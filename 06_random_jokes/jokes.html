@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Random Jokes</title>
+<style>
+  body { font-family:Arial,sans-serif; background:linear-gradient(135deg,#667eea,#764ba2); min-height:100vh; display:flex; justify-content:center; align-items:center; margin:0; }
+  .card { background:#fff; width:420px; padding:30px; border-radius:14px; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+  #setup { font-size:20px; font-weight:bold; }
+  #punch { font-size:18px; color:#764ba2; margin-top:14px; min-height:24px; }
+  button { margin-top:20px; padding:10px 22px; border:none; border-radius:6px; background:#667eea; color:#fff; font-size:16px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class='card'>
+  <h2>Random Joke Generator</h2>
+  <div id='setup'>Click the button to get a joke</div>
+  <div id='punch'></div>
+  <button onclick='getJoke()'>New Joke</button>
+</div>
+<script>
+  async function getJoke() {
+    const setup = document.getElementById('setup');
+    const punch = document.getElementById('punch');
+    setup.textContent = 'Loading...';
+    punch.textContent = '';
+    try {
+      const res = await fetch('https://official-joke-api.appspot.com/random_joke');
+      const data = await res.json();
+      setup.textContent = data.setup;
+      setTimeout(() => punch.textContent = data.punchline, 1500);
+    } catch (err) {
+      setup.textContent = 'Could not fetch a joke. Check your internet connection.';
+    }
+  }
+  getJoke();
+</script>
+</body>
+</html>
