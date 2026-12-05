@@ -1,0 +1,7 @@
+<h1>Edit Product</h1>
+<form action='/products/<%= p.id %>?_method=PUT' method='POST'>
+  <p><input name='name' value='<%= p.name %>' required></p>
+  <p><input name='price' type='number' value='<%= p.price %>' required></p>
+  <p><textarea name='description' required><%= p.description %></textarea></p>
+  <button>Update</button> <a href='/products'>Cancel</a>
+</form>
