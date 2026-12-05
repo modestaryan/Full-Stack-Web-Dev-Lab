@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head><title>Chessboard</title></head>
+<body>
+<script>
+  document.body.style.background = '#2c3e50';
+  document.body.style.margin = '0';
+
+  const board = document.createElement('div');
+  Object.assign(board.style, {
+    display:'grid', gridTemplateColumns:'repeat(8, 70px)', gridTemplateRows:'repeat(8, 70px)',
+    width:'560px', margin:'30px auto', border:'8px solid #5d4037'
+  });
+
+  const back = [...'\u265C\u265E\u265D\u265B\u265A\u265D\u265E\u265C'];
+  const pawn = '\u265F';
+
+  for (let r = 0; r < 8; r++) {
+    for (let c = 0; c < 8; c++) {
+      const sq = document.createElement('div');
+      Object.assign(sq.style, {
+        background: (r + c) % 2 === 0 ? '#f0d9b5' : '#b58863',
+        display:'flex', justifyContent:'center', alignItems:'center', fontSize:'46px'
+      });
+      let piece = '';
+      if (r === 0 || r === 7) piece = back[c];
+      if (r === 1 || r === 6) piece = pawn;
+      if (piece) {
+        sq.textContent = piece;
+        sq.style.color = r < 2 ? '#000' : '#fff';
+        sq.style.textShadow = r < 2 ? 'none' : '0 0 3px #000, 0 0 3px #000';
+      }
+      board.appendChild(sq);
+    }
+  }
+  document.body.appendChild(board);
+</script>
+</body>
+</html>
