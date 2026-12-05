@@ -1,0 +1,12 @@
+<%- include('layout-top') %>
+<h1>Successful Orders</h1>
+<% if (!orders.length) { %><p>No orders yet.</p><% } %>
+<% orders.forEach(o => { %>
+<div class='card' style='margin-bottom:14px;padding:14px'>
+  <p class='ok'>Order #<%= o.id.slice(-6) %> - <%= o.status %><% if (o.id === lastOrder) { %> (just placed)<% } %></p>
+  <p>Customer: <%= o.customer %> | Payment ID: <%= o.paymentId %> | <%= o.createdAt.toLocaleString() %></p>
+  <ul><% o.items.forEach(i => { %><li><%= i.name %> x <%= i.qty %> = Rs. <%= i.price * i.qty %></li><% }) %></ul>
+  <b>Total: Rs. <%= o.total %></b>
+</div>
+<% }) %>
+<%- include('layout-bottom') %>

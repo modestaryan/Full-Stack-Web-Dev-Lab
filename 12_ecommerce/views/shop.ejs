@@ -1,0 +1,16 @@
+<%- include('layout-top') %>
+<h1>All Products</h1>
+<div class='grid'>
+  <% products.forEach(p => { %>
+  <div class='card'>
+    <img src='<%= p.image %>'>
+    <div>
+      <h3><%= p.name %></h3>
+      <p><%= p.description %></p>
+      <p><b>Rs. <%= p.price %></b></p>
+      <form action='/cart/add/<%= p.id %>' method='POST'><button class='btn'>Add to Cart</button></form>
+    </div>
+  </div>
+  <% }) %>
+</div>
+<%- include('layout-bottom') %>

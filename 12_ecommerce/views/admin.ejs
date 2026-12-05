@@ -1,0 +1,25 @@
+<%- include('layout-top') %>
+<h1>Seller Master Panel</h1>
+<form action='/admin/logout' method='POST'><button>Logout</button></form>
+<h3>Add Product</h3>
+<form action='/admin/products' method='POST'>
+  <input name='name' placeholder='Name' required><br>
+  <input name='price' type='number' placeholder='Price' required><br>
+  <input name='image' placeholder='Image URL'><br>
+  <textarea name='description' placeholder='Description'></textarea><br>
+  <button class='btn'>Add Product</button>
+</form>
+<h3>All Products</h3>
+<table>
+  <tr><th>Name</th><th>Price</th><th>Actions</th></tr>
+  <% products.forEach(p => { %>
+  <tr>
+    <td><%= p.name %></td><td>Rs. <%= p.price %></td>
+    <td>
+      <a href='/admin/products/<%= p.id %>/edit'>Edit</a>
+      <form action='/admin/products/<%= p.id %>?_method=DELETE' method='POST' style='display:inline'><button>Delete</button></form>
+    </td>
+  </tr>
+  <% }) %>
+</table>
+<%- include('layout-bottom') %>

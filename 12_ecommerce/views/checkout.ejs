@@ -1,0 +1,12 @@
+<%- include('layout-top') %>
+<h1>Payment</h1>
+<p>Amount payable: <b>Rs. <%= total %></b></p>
+<% if (error) { %><p class='err'><%= error %></p><% } %>
+<form action='/pay' method='POST'>
+  <input name='name' placeholder='Name on card' required><br>
+  <input name='card' placeholder='16 digit card number' required><br>
+  <input name='expiry' placeholder='MM/YY' required><br>
+  <input name='cvv' type='password' placeholder='CVV' maxlength='3' required><br>
+  <button class='btn'>Pay Rs. <%= total %></button>
+</form>
+<%- include('layout-bottom') %>

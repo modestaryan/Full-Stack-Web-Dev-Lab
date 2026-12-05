@@ -1,0 +1,8 @@
+<%- include('layout-top') %>
+<h1>Seller Login</h1>
+<% if (error) { %><p class='err'><%= error %></p><% } %>
+<form action='/admin/login' method='POST'>
+  <input type='password' name='password' placeholder='Admin password' required><br>
+  <button class='btn'>Login</button>
+</form>
+<%- include('layout-bottom') %>

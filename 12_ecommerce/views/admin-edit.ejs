@@ -1,0 +1,10 @@
+<%- include('layout-top') %>
+<h1>Edit Product</h1>
+<form action='/admin/products/<%= p.id %>?_method=PUT' method='POST'>
+  <input name='name' value='<%= p.name %>' required><br>
+  <input name='price' type='number' value='<%= p.price %>' required><br>
+  <input name='image' value='<%= p.image %>'><br>
+  <textarea name='description'><%= p.description %></textarea><br>
+  <button class='btn'>Update</button>
+</form>
+<%- include('layout-bottom') %>
